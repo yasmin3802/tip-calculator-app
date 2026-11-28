@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+
+    <title>Frontend Mentor | Tip calculator app</title>
+  </head>
+  <body>
+    <header class="brand">
+      <img src="./images/logo.svg" alt="Splitter" width="87" height="54" />
+    </header>
+
+    <main class="calculator">
+      <!-- ========== Inputs ========== -->
+      <div class="inputs">
+        <!-- Bill -->
+        <div class="field">
+          <div class="field__head">
+            <label class="field__label" for="bill">Bill</label>
+            <span class="field__error" id="bill-error"></span>
+          </div>
+          <div class="input" data-group="bill">
+            <img src="./images/icon-dollar.svg" alt="" width="11" height="17" />
+            <input
+              class="input__control"
+              id="bill"
+              type="text"
+              inputmode="decimal"
+              placeholder="0"
+              autocomplete="off"
+              maxlength="9"
+              aria-describedby="bill-error"
+            />
+          </div>
+        </div>
+
+        <!-- Tip percentage -->
+        <fieldset class="tips">
+          <legend class="field__label">Select Tip %</legend>
+          <span class="field__error" id="tip-error"></span>
+
+          <div class="tips__grid">
+            <label class="tip">
+              <input type="radio" name="tip" value="5" />
+              <span>5%</span>
+            </label>
+            <label class="tip">
+              <input type="radio" name="tip" value="10" />
+              <span>10%</span>
+            </label>
+            <label class="tip">
+              <input type="radio" name="tip" value="15" />
+              <span>15%</span>
+            </label>
+            <label class="tip">
+              <input type="radio" name="tip" value="25" />
+              <span>25%</span>
+            </label>
+            <label class="tip">
+              <input type="radio" name="tip" value="50" />
+              <span>50%</span>
+            </label>
+            <input
+              class="tip-custom"
+              id="tip-custom"
+              type="text"
+              inputmode="decimal"
+              placeholder="Custom"
+              aria-label="Custom tip percentage"
+              aria-describedby="tip-error"
+              autocomplete="off"
+              maxlength="6"
+            />
+          </div>
+        </fieldset>
+
+        <!-- Number of people -->
+        <div class="field">
+          <div class="field__head">
+            <label class="field__label" for="people">Number of People</label>
+            <span class="field__error" id="people-error"></span>
+          </div>
+          <div class="input" data-group="people">
+            <img src="./images/icon-person.svg" alt="" width="13" height="16" />
+            <input
+              class="input__control"
+              id="people"
+              type="text"
+              inputmode="numeric"
+              placeholder="0"
+              autocomplete="off"
+              maxlength="4"
+              aria-describedby="people-error"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== Results ========== -->
+      <section class="results" aria-label="Results">
+        <div class="result">
+          <div>
+            <p class="result__title">Tip Amount</p>
+            <p class="result__sub">/ person</p>
+          </div>
+          <p class="result__value" id="tip-amount">$0.00</p>
+        </div>
+
+        <div class="result">
+          <div>
+            <p class="result__title">Total</p>
+            <p class="result__sub">/ person</p>
+          </div>
+          <p class="result__value" id="total-amount">$0.00</p>
+        </div>
+
+        <button class="reset" id="reset" type="button" disabled>Reset</button>
+      </section>
+
+      <!-- Announces the final amounts to screen readers (after the user stops typing) -->
+      <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer class="attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by <a href="https://github.com/yasmin3802">Yasmin Sherefa</a>.
+    </footer>
+  </body>
+</html>
